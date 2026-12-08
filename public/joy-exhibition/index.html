@@ -281,6 +281,123 @@
             transition: filter 0.6s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .testimonial-card:hover img { filter: brightness(1); transform: scale(1.01); }
+        .more-reviews {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 210px;
+            padding: 1.5rem 1.6rem 1.35rem;
+            background: #1c1c1c;
+            color: var(--text-light);
+            border-radius: 10px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: background-color 0.55s ease;
+        }
+        .more-reviews::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(242, 239, 233, 0.08);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+        .more-reviews-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-weight: 500;
+            color: rgba(242, 239, 233, 0.46);
+        }
+        .more-reviews-eyebrow::after {
+            content: "";
+            width: 1.65rem;
+            height: 1px;
+            background: var(--accent);
+        }
+        .more-reviews-mid {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin: 1.35rem 0 1.2rem;
+        }
+        .more-reviews-count {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(3.6rem, 5.2vw, 5rem);
+            line-height: 0.8;
+            letter-spacing: -0.045em;
+            color: var(--text-light);
+        }
+        .more-reviews-count span { color: var(--accent); }
+        .more-reviews-copy {
+            max-width: 11.5rem;
+            text-align: right;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            line-height: 1.35;
+            font-weight: 400;
+            color: rgba(242, 239, 233, 0.72);
+        }
+        .more-reviews-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(242, 239, 233, 0.1);
+        }
+        .more-reviews-note {
+            font-size: 0.72rem;
+            line-height: 1.4;
+            font-weight: 300;
+            color: rgba(242, 239, 233, 0.42);
+        }
+        .more-reviews-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 500;
+            color: rgba(242, 239, 233, 0.58);
+            white-space: nowrap;
+            transition: color 0.4s ease, gap 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .more-reviews-cta svg {
+            width: 13px;
+            height: 13px;
+            display: block;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .more-reviews:hover { background: #211f1c; }
+        .more-reviews:hover .more-reviews-cta {
+            color: var(--text-light);
+            gap: 0.9rem;
+        }
+        .more-reviews:hover .more-reviews-cta svg { transform: translateX(3px); }
+        @media (max-width: 1024px) {
+            .more-reviews { min-height: 0; }
+            .more-reviews-mid {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.85rem;
+                margin: 1.1rem 0 1rem;
+            }
+            .more-reviews-copy {
+                max-width: 18rem;
+                text-align: left;
+            }
+        }
 
         .mb-4 { margin-bottom: 1rem; }
         .mb-6 { margin-bottom: 1.5rem; }
@@ -567,6 +684,20 @@
                     <div class="img-mask testimonial-card hover-target"><img loading="lazy" src="/joy-exhibition/testimonial-05.png?v=1" alt="Client testimonial — Alaa El-Gibali"></div>
                     <div class="img-mask testimonial-card hover-target"><img loading="lazy" src="/joy-exhibition/testimonial-06.png?v=1" alt="Client testimonial — Mahmoud Eladl"></div>
                     <div class="img-mask testimonial-card hover-target"><img loading="lazy" src="/joy-exhibition/testimonial-07.png?v=1" alt="Client testimonial — Engineer Sami Lamai"></div>
+                    <a class="img-mask more-reviews hover-target" href="https://www.facebook.com/share/p/1FaAqmjiZj/" target="_blank" rel="noopener noreferrer" aria-label="View more than fifty positive reviews on Facebook">
+                        <span class="more-reviews-eyebrow">Client Archive</span>
+                        <div class="more-reviews-mid">
+                            <span class="more-reviews-count"><span>+</span>50</span>
+                            <span class="more-reviews-copy">More positive reviews from clients we’ve worked with.</span>
+                        </div>
+                        <div class="more-reviews-footer">
+                            <span class="more-reviews-note">Facebook comments</span>
+                            <span class="more-reviews-cta">
+                                Read on Facebook
+                                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12.5 8 8.5 11.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
